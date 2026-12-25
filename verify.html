@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verify Certificate — SkillCore Institute Registry</title>
+  <link rel="canonical" href="https://skillcoreinstitute.online/verify.html" />
+  <meta property="og:site_name" content="SkillCore Institute" />
+  <meta property="og:url" content="https://skillcoreinstitute.online/verify.html" />
+  <link rel="icon" type="image/png" href="assets/logo-navy.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@700;800&family=JetBrains+Mono:wght@600;700;800&family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    /* =====================================================
+       Official SkillCore Institute Zafarwal Diploma Preview
+       Matched to uploaded gold-bordered certificate design
+       ===================================================== */
+    .result-wrap {
+      max-width: 920px;
+      margin: 0 auto 30px;
+    }
+
+    .student-summary-card {
+      background: #ffffff;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .student-summary-body {
+      padding: 24px 26px;
+    }
+
+    .student-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .verified-badge-lg {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--brand-green-soft);
+      color: var(--brand-green-dark);
+      border: 1px solid var(--brand-green-border);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+
+    .courses-tabs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .cert-course-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-medium);
+      background: var(--bg-canvas);
+      color: var(--brand-navy-dark);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cert-course-pill:hover {
+      border-color: var(--brand-green-bright);
+      background: #ffffff;
+    }
+
+    .cert-course-pill.active {
+      background: var(--brand-navy);
+      color: #ffffff;
+      border-color: var(--brand-navy);
+      box-shadow: var(--shadow-navy);
+    }
+
+    .cert-course-pill .sr-chip {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(50, 204, 86, 0.2);
+      color: var(--brand-green-dark);
+    }
+
+    .cert-course-pill.active .sr-chip {
+      background: var(--brand-green-bright);
+      color: #ffffff;
+    }
+
+    .match-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .match-chip {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-medium);
+      background: #ffffff;
+      color: var(--brand-navy-dark);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .match-chip:hover {
+      border-color: var(--brand-green-bright);
+      background: var(--brand-green-soft);
+    }
+
+    .diploma-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-bottom: 14px;
+    }
+
+    /* Diploma Aspect Frame */
+    .diploma-outer {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2000 / 1414;
+      background: #ffffff;
+      padding: 3.1%;
+      box-shadow: 0 24px 55px -20px rgba(15, 23, 42, 0.35);
+      border-radius: 6px;
+      overflow: hidden;
+      container-type: inline-size;
+    }
+
+    .diploma-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 1.45%;
+      background: linear-gradient(135deg, #c98c24 0%, #f5d87e 22%, #c98e27 48%, #f8df8f 74%, #b97d1d 100%);
+      box-sizing: border-box;
+    }
+
+    .diploma-paper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background-color: #ffffff;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='54'%3E%3Ctext x='6' y='34' font-family='Plus Jakarta Sans, Arial, sans-serif' font-weight='800' font-size='26' fill='%2332CC56' fill-opacity='0.095'%3ESkillCore%3C/text%3E%3C/svg%3E");
+      background-size: 16% auto;
+      padding: 1.6% 4.5% 2.6%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      color: #162a3d;
+      overflow: hidden;
+    }
+
+    .diploma-arch-svg {
+      width: 96%;
+      height: auto;
+      margin: 0 auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .diploma-zafarwal {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1rem, 3.7cqw, 2.35rem);
+      color: #0b243d;
+      margin-top: -12.8%;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      position: relative;
+      z-index: 2;
+    }
+
+    .diploma-cert-word {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.35rem, 5.4cqw, 3.45rem);
+      letter-spacing: 0.14em;
+      color: #39c95f;
+      margin: 1.6% 0 0;
+      line-height: 1.05;
+      padding-left: 0.14em;
+    }
+
+    .diploma-meta-row {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      align-items: center;
+      margin-top: 0.5%;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .diploma-meta-field {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      font-size: clamp(0.55rem, 1.5cqw, 0.96rem);
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .diploma-meta-field.right {
+      justify-content: flex-end;
+    }
+
+    .diploma-meta-line {
+      flex: 1;
+      border-bottom: 1.5px solid #16364D;
+      text-align: center;
+      font-weight: 700;
+      color: #0b243d;
+      padding: 0 4px 2px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      white-space: nowrap;
+    }
+
+    .diploma-of-comp {
+      font-size: clamp(0.65rem, 2.1cqw, 1.32rem);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: #39c95f;
+    }
+
+    .diploma-flourish {
+      width: 28%;
+      margin: 0.6% auto 1%;
+      height: auto;
+      display: block;
+    }
+
+    .diploma-presented {
+      font-size: clamp(0.6rem, 1.85cqw, 1.15rem);
+      font-weight: 500;
+      color: #1e293b;
+      margin: 0.6% 0 0.2%;
+    }
+
+    .diploma-student-name {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(1.3rem, 5.2cqw, 3.45rem);
+      color: #0b243d;
+      line-height: 1.12;
+      width: 58%;
+      margin: 0 auto;
+      border-bottom: 1.5px solid #16364D;
+      padding-bottom: 0.2%;
+      white-space: nowrap;
+    }
+
+    .diploma-for {
+      font-size: clamp(0.6rem, 1.85cqw, 1.15rem);
+      font-weight: 500;
+      color: #1e293b;
+      margin: 1.8% 0 0.8%;
+    }
+
+    .diploma-course-title {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(1.15rem, 4.6cqw, 3rem);
+      color: #0b243d;
+      line-height: 1.12;
+      padding: 0 18%;
+    }
+
+    .diploma-ack {
+      font-size: clamp(0.46rem, 1.35cqw, 0.88rem);
+      color: #1e293b;
+      line-height: 1.48;
+      max-width: 54%;
+      margin: 1.2% auto 0;
+    }
+
+    .diploma-seal {
+      position: absolute;
+      right: 7.5%;
+      bottom: 20%;
+      width: 17%;
+      height: auto;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.12));
+    }
+
+    .diploma-signatures {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 0 3%;
+      margin-top: auto;
+      gap: 20%;
+    }
+
+    .diploma-sig-box {
+      width: 31%;
+      text-align: center;
+      border-top: 2px solid #0f2c4c;
+      padding-top: 0.7%;
+      font-size: clamp(0.5rem, 1.52cqw, 0.96rem);
+      font-weight: 600;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+
+    .quick-hint-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .quick-sample-btn {
+      background: #ffffff;
+      border: 1px solid var(--border-medium);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--brand-navy);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .quick-sample-btn:hover {
+      border-color: var(--brand-green-bright);
+      background: var(--brand-green-soft);
+      color: var(--brand-green-dark);
+    }
+
+    @media print {
+      @page {
+        size: landscape;
+        margin: 8mm;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      .site-header,
+      .mobile-menu,
+      .verify-hero-hide,
+      .verify-search-box,
+      .quick-hint-row,
+      .student-summary-card,
+      .diploma-actions,
+      .verify-features,
+      .site-footer,
+      .match-card-hide {
+        display: none !important;
+      }
+      .page-wrap {
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .container,
+      .result-wrap {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .diploma-outer {
+        box-shadow: none !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
+        width: 100% !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .diploma-frame,
+      .diploma-paper {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body class="hero-pattern">
+
+  <header class="site-header" id="mainHeader">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-link"><img src="assets/logo-light.png" alt="SkillCore Institute" /></a>
+      <ul class="nav-links">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#leadership">Director</a></li>
+        <li><a href="index.html#courses">Courses <span class="nav-badge">16</span></a></li>
+        <li><a href="index.html#campuses">Campus</a></li>
+        <li><a href="verify.html" class="active">Verify Certificate</a></li>
+        <li><a href="typing.html">Typing Lab</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="apply.html" class="btn btn-primary btn-sm">Apply Now <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-bento">
+      <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+      <a href="index.html#courses"><i class="fa-solid fa-book-open"></i> Courses</a>
+      <a href="typing.html"><i class="fa-solid fa-keyboard"></i> Typing Lab</a>
+      <a href="apply.html"><i class="fa-solid fa-file-signature"></i> Apply Now</a>
+    </div>
+    <div class="mobile-menu-actions">
+      <a href="index.html#contact" class="btn btn-green btn-sm">Contact</a>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <div class="container">
+      <div class="verify-hero-hide" style="text-align:center; max-width:760px; margin:20px auto 30px;">
+        <span class="section-pill navy"><i class="fa-solid fa-shield-halved"></i> Official Credential Registry</span>
+        <h1 style="margin:0 0 12px; font-size:clamp(2rem, 3.8vw, 2.85rem); color:var(--brand-navy-dark);">
+          Verify Student Certificate &amp; Diploma
+        </h1>
+        <p style="margin:0; font-size:1rem; color:var(--text-secondary);">
+          Enter a <strong>Student Name</strong> (e.g. Areeba Shafique, Umer Bilal) or <strong>Serial Number</strong>
+          (<code style="font-family:var(--font-mono); background:#e2ecf4; padding:2px 8px; border-radius:6px; color:var(--brand-navy); font-weight:700; white-space:nowrap;">C2000 – C2021</code>)
+          to view completed courses and the official SkillCore Institute diploma.
+        </p>
+      </div>
+
+      <form class="verify-search-box" id="verifyForm">
+        <input type="text" id="certInput" placeholder="Enter Student Name or Serial No. (e.g. C2018 or Areeba)" required />
+        <button type="submit" class="btn btn-green btn-lg">
+          <i class="fa-solid fa-magnifying-glass"></i> VERIFY NOW
+        </button>
+      </form>
+
+      <div class="quick-hint-row">
+        <span style="display:inline-flex; align-items:center; gap:6px;"><span class="status-dot"></span> <strong style="color:var(--brand-navy);">22 Verified Diplomas</strong> Live</span>
+        <span>Try:</span>
+        <button type="button" class="quick-sample-btn" data-q="C2000">C2000</button>
+        <button type="button" class="quick-sample-btn" data-q="Muhammad Umer Bilal">Umer Bilal (3 Courses)</button>
+        <button type="button" class="quick-sample-btn" data-q="Areeba Shafique">Areeba Shafique</button>
+        <button type="button" class="quick-sample-btn" data-q="Neha Shehzad">Neha Shehzad</button>
+      </div>
+
+      <!-- Dynamic Verification Result & Live Diploma -->
+      <div class="result-wrap" id="verifyResult"></div>
+
+      <div class="verify-features">
+        <div class="verify-feature-card">
+          <div class="verify-feature-icon" style="background:var(--brand-green-soft); color:var(--brand-green-dark);">
+            <i class="fa-solid fa-award"></i>
+          </div>
+          <h3 style="margin:0 0 6px; font-size:1.05rem; color:var(--brand-navy-dark);">Live Official Diploma</h3>
+          <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">
+            View, verify, and print the official gold-bordered SkillCore Institute Zafarwal diploma for every issued serial.
+          </p>
+        </div>
+        <div class="verify-feature-card">
+          <div class="verify-feature-icon" style="background:#e0f2fe; color:var(--brand-blue);">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <h3 style="margin:0 0 6px; font-size:1.05rem; color:var(--brand-navy-dark);">Complete Course History</h3>
+          <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">
+            Students who completed multiple courses can view every earned certificate together under one verified lookup.
+          </p>
+        </div>
+        <div class="verify-feature-card">
+          <div class="verify-feature-icon" style="background:var(--brand-amber-soft); color:#b45309;">
+            <i class="fa-solid fa-building-columns"></i>
+          </div>
+          <h3 style="margin:0 0 6px; font-size:1.05rem; color:var(--brand-navy-dark);">Employer &amp; Govt Ready</h3>
+          <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">
+            Instant authenticity check backed by SkillCore Institute Zafarwal Campus records &amp; WhatsApp help desk.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; padding-top:0;">
+        &copy; <span id="footerYear">2026</span> <strong>SkillCore Institute</strong> —
+        <a href="https://skillcoreinstitute.online/" style="color:#86efac;">skillcoreinstitute.online</a> &bull;
+        <a href="tel:+923131484718" style="color:#86efac;">0313-1484718</a> &bull;
+        <a href="mailto:info@skillcoreinstitute.com" style="color:#86efac;">info@skillcoreinstitute.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/courses-data.js"></script>
+  <script src="js/certificates-data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    const inputEl = document.getElementById('certInput');
+    const resultEl = document.getElementById('verifyResult');
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    function renderDiplomaHTML(cert) {
+      return `
+        <div class="diploma-actions">
+          <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">
+            <i class="fa-solid fa-print"></i> Print / Save Diploma PDF
+          </button>
+          <a href="https://wa.me/${SKILLCORE_META.phonePrimaryIntl}?text=${encodeURIComponent(`Assalam-o-Alaikum! I verified certificate ${cert.serial} for ${cert.name} (${cert.course}) on skillcoreinstitute.online.`)}" target="_blank" rel="noopener" class="btn btn-whatsapp-solid btn-sm">
+            <i class="fa-brands fa-whatsapp"></i> Confirm via WhatsApp
+          </a>
+        </div>
+        <div class="diploma-outer" id="printableDiploma">
+          <div class="diploma-frame">
+            <div class="diploma-paper">
+              <div>
+                <svg class="diploma-arch-svg" viewBox="0 0 1200 280" xmlns="http://www.w3.org/2000/svg" aria-label="SkillCore Institute">
+                  <defs>
+                    <path id="scArchPath" d="M 30,256 Q 600,-56 1170,256" fill="none" />
+                  </defs>
+                  <text font-family="Merriweather, Georgia, serif" font-weight="900" font-size="76" fill="#39c95f" letter-spacing="2.5">
+                    <textPath href="#scArchPath" startOffset="50%" text-anchor="middle">SKILLCORE INSTITUTE</textPath>
+                  </text>
+                </svg>
+                <div class="diploma-zafarwal">Zafarwal</div>
+                <div class="diploma-cert-word">CERTIFICATE</div>
+
+                <div class="diploma-meta-row">
+                  <div class="diploma-meta-field">
+                    <span>Date :</span>
+                    <span class="diploma-meta-line">${escapeHtml(cert.dateShort)}</span>
+                  </div>
+                  <div class="diploma-of-comp">OF COMPLETION</div>
+                  <div class="diploma-meta-field right">
+                    <span>Sr. No.</span>
+                    <span class="diploma-meta-line">${escapeHtml(cert.serial)}</span>
+                  </div>
+                </div>
+
+                <svg class="diploma-flourish" viewBox="0 0 360 36" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="10" y1="18" x2="132" y2="18" stroke="#16364D" stroke-width="2.2" stroke-linecap="round"/>
+                  <line x1="228" y1="18" x2="350" y2="18" stroke="#16364D" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="10" cy="18" r="2.8" fill="#16364D"/>
+                  <circle cx="350" cy="18" r="2.8" fill="#16364D"/>
+                  <path d="M140 18 C152 6, 166 6, 174 18 C166 30, 152 30, 140 18 Z" fill="none" stroke="#16364D" stroke-width="2"/>
+                  <path d="M220 18 C208 6, 194 6, 186 18 C194 30, 208 30, 220 18 Z" fill="none" stroke="#16364D" stroke-width="2"/>
+                  <path d="M180 6 C176 12, 176 22, 180 29 C184 22, 184 12, 180 6 Z" fill="#16364D"/>
+                </svg>
+              </div>
+
+              <div>
+                <div class="diploma-presented">This certificate is proudly presented to</div>
+                <div class="diploma-student-name">${escapeHtml(cert.name)}</div>
+                <div class="diploma-for">For the Successful Completion of</div>
+                <div class="diploma-course-title">${escapeHtml(cert.diplomaCourse)}</div>
+                <p class="diploma-ack">
+                  This certificate acknowledges the dedication, hard work, and commitment
+                  demonstrated throughout this program at SkillCore Institute
+                </p>
+              </div>
+
+              <img src="assets/cert-seal.png" alt="SkillCore Institute Certified Gold Seal" class="diploma-seal" />
+
+              <div class="diploma-signatures">
+                <div class="diploma-sig-box">Instructor, SkillCore Institute</div>
+                <div class="diploma-sig-box">Director, SkillCore Institute</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function showStudentBundle(certs, activeSerial) {
+      const first = certs[0];
+      const active = certs.find(c => c.serial === activeSerial) || first;
+
+      resultEl.innerHTML = `
+        <div class="student-summary-card">
+          <div class="accent-strip-green"></div>
+          <div class="student-summary-body">
+            <div class="student-header-row">
+              <div>
+                <div class="verified-badge-lg"><i class="fa-solid fa-circle-check"></i> OFFICIALLY VERIFIED &bull; ${certs.length} ${certs.length === 1 ? 'COURSE' : 'COURSES'} COMPLETED</div>
+                <h2 style="margin:10px 0 2px; font-size:1.5rem; color:var(--brand-navy-dark);">${escapeHtml(first.name)}</h2>
+                <div style="font-size:0.9rem; color:var(--text-secondary);">
+                  ${first.fatherName ? `Father Name: <strong>${escapeHtml(first.fatherName)}</strong> &nbsp;|&nbsp; ` : ''}
+                  SkillCore Institute — Zafarwal Campus
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.06em;">Active Certificate</div>
+                <div style="font-family:var(--font-mono); font-size:1.2rem; font-weight:800; color:var(--brand-navy);">${escapeHtml(active.serial)}</div>
+                <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(active.dateFull)}</div>
+              </div>
+            </div>
+
+            <div style="font-size:0.76rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted);">
+              Completed Courses (Click any course to view its Diploma)
+            </div>
+            <div class="courses-tabs-row">
+              ${certs.map(c => `
+                <button type="button" class="cert-course-pill ${c.serial === active.serial ? 'active' : ''}" data-serial="${escapeHtml(c.serial)}">
+                  <i class="fa-solid fa-award"></i>
+                  <span>${escapeHtml(c.course)}</span>
+                  <span class="sr-chip">${escapeHtml(c.serial)}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+        <div id="diplomaSlot">${renderDiplomaHTML(active)}</div>
+      `;
+
+      resultEl.querySelectorAll('.cert-course-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          showStudentBundle(certs, btn.dataset.serial);
+        });
+      });
+    }
+
+    function runLookup(rawQuery) {
+      const q = rawQuery.trim();
+      if (!q) return;
+      const ql = q.toLowerCase();
+
+      // 1. Exact Serial Match
+      const exactSerial = SKILLCORE_CERTIFICATES.find(c => c.serial.toLowerCase() === ql);
+      if (exactSerial) {
+        const studentCerts = getCertificatesForStudent(exactSerial.name, exactSerial.fatherName);
+        showStudentBundle(studentCerts, exactSerial.serial);
+        return;
+      }
+
+      // 2. Match by Student Name (partial or full)
+      const nameMatches = SKILLCORE_CERTIFICATES.filter(c =>
+        c.name.toLowerCase().includes(ql) ||
+        (c.fatherName && c.fatherName.toLowerCase().includes(ql))
+      );
+
+      if (nameMatches.length) {
+        // Group unique students
+        const studentMap = new Map();
+        nameMatches.forEach(c => {
+          const key = c.name.toLowerCase() + '|' + (c.fatherName || '').toLowerCase();
+          if (!studentMap.has(key)) studentMap.set(key, { name: c.name, fatherName: c.fatherName });
+        });
+
+        const uniqueStudents = Array.from(studentMap.values());
+        if (uniqueStudents.length === 1) {
+          const s = uniqueStudents[0];
+          const allCerts = getCertificatesForStudent(s.name, s.fatherName);
+          showStudentBundle(allCerts, allCerts[0].serial);
+          return;
+        }
+
+        // Multiple matching students — let them choose their exact name
+        resultEl.innerHTML = `
+          <div class="surface-card match-card-hide">
+            <div class="accent-strip"></div>
+            <div class="surface-card-pad">
+              <div style="font-weight:800; color:var(--brand-navy-dark); font-size:1.1rem;">
+                <i class="fa-solid fa-users" style="color:var(--brand-green); margin-right:6px;"></i>
+                ${uniqueStudents.length} Students Found for "${escapeHtml(q)}"
+              </div>
+              <p style="margin:4px 0 0; font-size:0.88rem; color:var(--text-secondary);">Select your full name below to view your completed courses and diploma:</p>
+              <div class="match-picker">
+                ${uniqueStudents.map(s => {
+                  const cnt = getCertificatesForStudent(s.name, s.fatherName).length;
+                  return `<button type="button" class="match-chip" data-name="${escapeHtml(s.name)}" data-father="${escapeHtml(s.fatherName)}">
+                    ${escapeHtml(s.name)} ${s.fatherName ? `<span style="color:var(--text-muted); font-weight:500;">(${escapeHtml(s.fatherName)})</span>` : ''}
+                    &bull; <span style="color:var(--brand-green-dark);">${cnt} ${cnt === 1 ? 'Course' : 'Courses'}</span>
+                  </button>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>`;
+
+        resultEl.querySelectorAll('.match-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const allCerts = getCertificatesForStudent(btn.dataset.name, btn.dataset.father);
+            showStudentBundle(allCerts, allCerts[0].serial);
+          });
+        });
+        return;
+      }
+
+      // 3. Not found
+      const msg = `Assalam-o-Alaikum! Please verify SkillCore Institute Certificate lookup for: ${q}`;
+      resultEl.innerHTML = `
+        <div class="surface-card match-card-hide">
+          <div class="surface-card-pad" style="text-align:center;">
+            <i class="fa-solid fa-circle-exclamation" style="font-size:2.1rem; color:var(--brand-amber); margin-bottom:10px;"></i>
+            <h3 style="margin:0 0 6px; color:var(--brand-navy-dark);">No Record Found for "${escapeHtml(q)}"</h3>
+            <p style="margin:0 0 18px; font-size:0.9rem; color:var(--text-secondary);">
+              Please double-check the spelling of your name or serial number (currently issued online: <strong>C2000 – C2021</strong>).
+              If your certificate was issued recently, confirm directly with our Zafarwal campus office on WhatsApp.
+            </p>
+            <a href="https://wa.me/${SKILLCORE_META.phonePrimaryIntl}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" class="btn btn-whatsapp-solid">
+              <i class="fa-brands fa-whatsapp"></i> Verify "${escapeHtml(q)}" on WhatsApp
+            </a>
+          </div>
+        </div>`;
+    }
+
+    document.getElementById('verifyForm').addEventListener('submit', e => {
+      e.preventDefault();
+      runLookup(inputEl.value);
+    });
+
+    document.querySelectorAll('.quick-sample-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        inputEl.value = btn.dataset.q;
+        runLookup(btn.dataset.q);
+      });
+    });
+
+    // Support URL param ?q=... or ?serial=...
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialQ = urlParams.get('serial') || urlParams.get('q');
+    if (initialQ) {
+      inputEl.value = initialQ;
+      runLookup(initialQ);
+    }
+  </script>
+</body>
+</html>

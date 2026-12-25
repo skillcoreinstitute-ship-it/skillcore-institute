@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg_grd" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#16213e"/>
+      <stop offset="100%" stop-color="#3b0764"/>
+    </linearGradient>
+    <radialGradient id="g1_grd" cx="0.2" cy="0.22" r="0.65">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2_grd" cx="0.84" cy="0.78" r="0.6">
+      <stop offset="0%" stop-color="#32CC56" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#32CC56" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="sh_grd" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#050d14" flood-opacity="0.45"/>
+    </filter>
+    <pattern id="p_grd" width="28" height="28" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1.2" fill="#ffffff" opacity="0.11"/></pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg_grd)"/>
+  <rect width="800" height="450" fill="url(#g1_grd)"/>
+  <rect width="800" height="450" fill="url(#g2_grd)"/>
+  <rect width="800" height="450" fill="url(#p_grd)"/>
+  
+  <g filter="url(#sh_grd)" transform="rotate(-6 260 225)">
+    <rect x="115" y="96" width="290" height="250" rx="18" fill="#ffffff"/>
+    <text x="150" y="218" font-family="Georgia,serif" font-weight="800" font-size="112" fill="#16364D">Aa</text>
+    <rect x="150" y="246" width="215" height="12" rx="6" fill="#a855f7"/>
+    <rect x="150" y="272" width="160" height="10" rx="5" fill="#cbd5e1"/>
+    <circle cx="348" cy="144" r="24" fill="#32CC56"/>
+  </g>
+  <g filter="url(#sh_grd)">
+    <rect x="435" y="88" width="250" height="125" rx="18" fill="#16364D" stroke="#32CC56" stroke-width="2"/>
+    <circle cx="486" cy="150" r="26" fill="#ef4444"/><circle cx="526" cy="150" r="26" fill="#facc15"/><circle cx="566" cy="150" r="26" fill="#32CC56"/><circle cx="606" cy="150" r="26" fill="#0ea5e9"/><circle cx="646" cy="150" r="26" fill="#a855f7"/>
+    <rect x="435" y="232" width="250" height="130" rx="18" fill="#0f172a" stroke="#a855f7" stroke-width="2"/>
+    <polygon points="480,322 542,262 590,308 628,274 655,322" fill="#a855f7" opacity="0.8"/>
+    <circle cx="508" cy="272" r="14" fill="#32CC56"/>
+  </g>
+
+</svg>

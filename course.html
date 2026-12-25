@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Syllabus — SkillCore Institute Zafarwal</title>
+  <link rel="canonical" href="https://skillcoreinstitute.online/course.html" />
+  <meta property="og:site_name" content="SkillCore Institute" />
+  <meta property="og:url" content="https://skillcoreinstitute.online/course.html" />
+  <link rel="icon" type="image/png" href="assets/logo-navy.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Great+Vibes&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="hero-pattern">
+
+  <header class="site-header" id="mainHeader">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-link"><img src="assets/logo-light.png" alt="SkillCore Institute" /></a>
+      <ul class="nav-links">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#leadership">Director</a></li>
+        <li><a href="index.html#courses" class="active">Courses <span class="nav-badge">16</span></a></li>
+        <li><a href="index.html#campuses">Campus</a></li>
+        <li><a href="verify.html">Verify Certificate</a></li>
+        <li><a href="typing.html">Typing Lab</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="apply.html" class="btn btn-primary btn-sm">Apply Now <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-bento">
+      <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+      <a href="index.html#courses"><i class="fa-solid fa-book-open"></i> Courses</a>
+      <a href="verify.html"><i class="fa-solid fa-shield-halved"></i> Verify Cert</a>
+      <a href="typing.html"><i class="fa-solid fa-keyboard"></i> Typing Lab</a>
+    </div>
+    <div class="mobile-menu-actions">
+      <a href="apply.html" class="btn btn-green btn-sm">Apply Now</a>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <div class="container">
+      <nav class="breadcrumb" id="courseBreadcrumb"></nav>
+
+      <div style="margin-bottom: 18px;">
+        <a href="index.html#courses" class="btn btn-outline btn-sm">
+          <i class="fa-solid fa-arrow-left"></i> All 16 Courses
+        </a>
+      </div>
+
+      <!-- Course Hero Card -->
+      <section class="surface-card">
+        <div class="accent-strip"></div>
+        <div class="course-hero-card" id="courseHero"></div>
+      </section>
+
+      <!-- Verified Official Certificate Banner -->
+      <div class="cert-banner">
+        <div class="cert-banner-left">
+          <i class="fa-solid fa-certificate"></i>
+          <div>
+            <h4>Verified Official Certificate Included</h4>
+            <p>Issued by SkillCore Institute (A Project of Usman Computer Academy) upon successful completion &amp; practical evaluation.</p>
+          </div>
+        </div>
+        <a href="verify.html" class="btn btn-outline btn-sm">Check Registry <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <!-- Modules & Sticky Fee Calculator -->
+      <div class="detail-layout">
+        <div style="display:flex; flex-direction:column; gap:24px;">
+          <div class="surface-card surface-card-pad">
+            <span class="section-pill"><i class="fa-solid fa-list-check"></i> Official Curriculum</span>
+            <h2 style="margin:0 0 6px; font-size:1.35rem; color:var(--brand-navy-dark);">Core Modules &amp; Practical Training</h2>
+            <p style="margin:0; font-size:0.9rem; color:var(--text-secondary);" id="modulesIntro"></p>
+            <div class="modules-grid" id="modulesGrid"></div>
+          </div>
+
+          <div class="surface-card surface-card-pad" id="extraBlock" style="display:none;">
+            <span class="section-pill navy"><i class="fa-solid fa-lightbulb"></i> Prospectus Reference</span>
+            <h3 style="margin:0; font-size:1.2rem; color:var(--brand-navy-dark);" id="extraTitle"></h3>
+            <div class="extra-grid" id="extraGrid"></div>
+          </div>
+
+          <div class="surface-card surface-card-pad">
+            <span class="section-pill"><i class="fa-solid fa-rocket"></i> Career Outcomes</span>
+            <h3 style="margin:0 0 14px; font-size:1.2rem; color:var(--brand-navy-dark);">What You Will Achieve</h3>
+            <ul id="outcomesList" style="list-style:none; padding:0; margin:0; display:grid; gap:10px;"></ul>
+          </div>
+        </div>
+
+        <!-- Sticky Program Fee Card -->
+        <aside class="sticky-fee-card">
+          <div class="surface-card">
+            <div class="accent-strip-green"></div>
+            <div class="surface-card-pad">
+              <div style="font-size:0.74rem; font-weight:800; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); margin-bottom:6px;">
+                Program Fee Estimate
+              </div>
+              <div style="display:flex; align-items:baseline; gap:10px;">
+                <div class="fee-big" id="calcFee">Rs. 6,000</div>
+                <div class="fee-strike" id="calcOriginal" style="display:none;"></div>
+              </div>
+              <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px;" id="calcSub"></div>
+
+              <div style="font-size:0.74rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--brand-navy); margin-top:18px;">
+                Fee Payment View
+              </div>
+              <div class="concession-btn-group" id="feeOptions">
+                <button type="button" class="concession-opt active" data-pct="0">
+                  <span><i class="fa-solid fa-check-circle"></i> Standard Official Fee</span>
+                  <span>Full</span>
+                </button>
+                <button type="button" class="concession-opt" data-pct="25">
+                  <span><i class="fa-solid fa-hand-holding-heart"></i> Inquiry Estimate (25% Relief)</span>
+                  <span>-25%</span>
+                </button>
+                <button type="button" class="concession-opt" data-pct="50">
+                  <span><i class="fa-solid fa-heart"></i> Inquiry Estimate (50% Relief)</span>
+                  <span>-50%</span>
+                </button>
+              </div>
+              <p style="font-size:0.72rem; color:var(--text-muted); margin:-10px 0 18px; line-height:1.4;">
+                * Relief estimates are for inquiry only. Final scholarship eligibility is confirmed by the Zafarwal campus office.
+              </p>
+
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <a href="apply.html" id="enrollBtn" class="btn btn-primary" style="width:100%;">
+                  Enroll in this Program <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a href="#" id="waCourseBtn" target="_blank" rel="noopener" class="btn btn-whatsapp-solid" style="width:100%;">
+                  <i class="fa-brands fa-whatsapp"></i> Ask on WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none; padding-top:0;">
+        &copy; <span id="footerYear">2026</span> <strong>SkillCore Institute</strong> — Near VTI, Darman Chowk, Shakargarh Road, Zafarwal &bull;
+        <a href="tel:+923131484718" style="color:#86efac;">0313-1484718</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/courses-data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const course = getCourseById(params.get('id'));
+    document.title = `${course.title} — SkillCore Institute Zafarwal`;
+
+    document.getElementById('courseBreadcrumb').innerHTML = `
+      <a href="index.html">Home</a> <i class="fa-solid fa-chevron-right" style="font-size:0.65rem;"></i>
+      <a href="index.html#courses">Courses</a> <i class="fa-solid fa-chevron-right" style="font-size:0.65rem;"></i>
+      <span style="color:var(--brand-navy); font-weight:700;">${course.title}</span>
+    `;
+
+    document.getElementById('courseHero').innerHTML = `
+      <div>
+        <span class="section-pill">${course.categoryLabel}</span>
+        <h1 style="margin:0 0 12px; font-size:clamp(1.7rem, 3.2vw, 2.35rem); color:var(--brand-navy-dark); line-height:1.18;">
+          ${course.title}
+        </h1>
+        <p style="margin:0; font-size:0.98rem; color:var(--text-secondary);">${course.overview}</p>
+        <div class="meta-tiles">
+          <div class="meta-tile"><small>Duration</small><strong>${course.duration}</strong></div>
+          <div class="meta-tile"><small>Official Fee</small><strong>${course.feeLabel}</strong></div>
+          <div class="meta-tile"><small>Format</small><strong>100% Practical</strong></div>
+          <div class="meta-tile"><small>Credential</small><strong>Verified Cert</strong></div>
+        </div>
+      </div>
+      <div class="course-thumb" style="background:${course.gradient}; border-radius:20px;">
+        <img class="course-thumb-img" src="${course.image}" alt="${course.title}" />
+        <span class="course-cat-pill">${course.code}</span>
+        <span class="course-dur-pill"><i class="fa-regular fa-clock"></i> ${course.duration}</span>
+      </div>
+    `;
+
+    document.getElementById('modulesIntro').textContent = `Structured across ${course.modules.length} practical modules at SkillCore Institute, Zafarwal Campus.`;
+    document.getElementById('modulesGrid').innerHTML = course.modules.map((m, i) => `
+      <div class="module-item">
+        <div class="module-num">${i + 1}</div>
+        <div>
+          <h4>${m.title}</h4>
+          <p>${m.desc}</p>
+        </div>
+      </div>
+    `).join('');
+
+    if (course.extraItems && course.extraItems.length) {
+      document.getElementById('extraBlock').style.display = 'block';
+      document.getElementById('extraTitle').textContent = course.extraTitle;
+      document.getElementById('extraGrid').innerHTML = course.extraItems.map(item => `
+        <div class="extra-chip">${item}</div>
+      `).join('');
+    }
+
+    document.getElementById('outcomesList').innerHTML = course.outcomes.map(o => `
+      <li style="display:flex; align-items:flex-start; gap:10px; font-size:0.92rem; color:var(--text-secondary);">
+        <i class="fa-solid fa-circle-check" style="color:var(--brand-green); margin-top:4px;"></i>
+        <span>${o}</span>
+      </li>
+    `).join('');
+
+    // Fee Calculator
+    const calcFee = document.getElementById('calcFee');
+    const calcOriginal = document.getElementById('calcOriginal');
+    const calcSub = document.getElementById('calcSub');
+    const enrollBtn = document.getElementById('enrollBtn');
+    const waBtn = document.getElementById('waCourseBtn');
+
+    function updateFee(pct) {
+      const discounted = Math.round(course.fee * (1 - pct / 100));
+      const unitSuffix = course.feeUnit === 'Monthly Fee' ? ' / M' : '';
+      calcFee.textContent = formatPKR(discounted) + unitSuffix;
+      calcSub.textContent = `${course.duration} • ${course.feeUnit}`;
+      if (pct > 0) {
+        calcOriginal.style.display = 'inline';
+        calcOriginal.textContent = formatPKR(course.fee);
+      } else {
+        calcOriginal.style.display = 'none';
+      }
+      enrollBtn.href = `apply.html?program=${encodeURIComponent(course.id)}${pct ? '&relief=' + pct : ''}`;
+      const msg = `Assalam-o-Alaikum! I want to enroll in "${course.title}" (${course.duration}, Official Fee: ${course.feeLabel}) at SkillCore Institute Zafarwal.`;
+      waBtn.href = `https://wa.me/${SKILLCORE_META.phonePrimaryIntl}?text=${encodeURIComponent(msg)}`;
+    }
+
+    document.querySelectorAll('#feeOptions .concession-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#feeOptions .concession-opt').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        updateFee(Number(btn.dataset.pct));
+      });
+    });
+
+    updateFee(0);
+  </script>
+</body>
+</html>

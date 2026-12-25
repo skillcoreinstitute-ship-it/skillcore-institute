@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg_ins" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d2333"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+    <radialGradient id="g1_ins" cx="0.2" cy="0.22" r="0.65">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2_ins" cx="0.84" cy="0.78" r="0.6">
+      <stop offset="0%" stop-color="#32CC56" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#32CC56" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="sh_ins" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#050d14" flood-opacity="0.45"/>
+    </filter>
+    <pattern id="p_ins" width="36" height="36" patternUnits="userSpaceOnUse">
+          <path d="M36 0 H0 V36" fill="none" stroke="#ffffff" stroke-width="0.8" opacity="0.08"/></pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg_ins)"/>
+  <rect width="800" height="450" fill="url(#g1_ins)"/>
+  <rect width="800" height="450" fill="url(#g2_ins)"/>
+  <rect width="800" height="450" fill="url(#p_ins)"/>
+  
+  <g filter="url(#sh_ins)">
+    <rect x="135" y="128" width="150" height="202" rx="18" fill="#e2e8f0"/>
+    <rect x="165" y="74" width="90" height="58" rx="6" fill="#94a3b8"/>
+    <rect x="182" y="92" width="18" height="20" fill="#1e293b"/>
+    <rect x="220" y="92" width="18" height="20" fill="#1e293b"/>
+    <rect x="165" y="172" width="90" height="120" rx="12" fill="#16364D"/>
+    <rect x="185" y="206" width="50" height="50" rx="10" fill="#32CC56"/>
+  </g>
+  <g filter="url(#sh_ins)">
+    <rect x="330" y="106" width="350" height="240" rx="20" fill="#ffffff"/>
+    <rect x="330" y="106" width="350" height="46" rx="20" fill="#16364D"/>
+    <rect x="330" y="132" width="350" height="20" fill="#16364D"/>
+    <rect x="364" y="182" width="110" height="72" rx="8" fill="#0ea5e9"/>
+    <rect x="490" y="182" width="156" height="14" rx="7" fill="#16364D"/>
+    <rect x="490" y="208" width="124" height="10" rx="5" fill="#cbd5e1"/>
+    <rect x="490" y="228" width="96" height="10" rx="5" fill="#cbd5e1"/>
+    <rect x="364" y="284" width="282" height="20" rx="10" fill="#e2e8f0"/>
+    <rect x="364" y="284" width="218" height="20" rx="10" fill="#28b84b"/>
+    <text x="505" y="330" text-anchor="middle" font-family="monospace" font-weight="800" font-size="14" fill="#16364D">OS • DRIVERS • SETUP</text>
+  </g>
+
+</svg>

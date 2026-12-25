@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Admission Portal — SkillCore Institute Zafarwal</title>
+  <link rel="canonical" href="https://skillcoreinstitute.online/apply.html" />
+  <meta property="og:site_name" content="SkillCore Institute" />
+  <meta property="og:url" content="https://skillcoreinstitute.online/apply.html" />
+  <link rel="icon" type="image/png" href="assets/logo-navy.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="hero-pattern">
+
+  <header class="site-header" id="mainHeader">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-link"><img src="assets/logo-light.png" alt="SkillCore Institute" /></a>
+      <ul class="nav-links">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#leadership">Director</a></li>
+        <li><a href="index.html#courses">Courses <span class="nav-badge">16</span></a></li>
+        <li><a href="index.html#campuses">Campus</a></li>
+        <li><a href="verify.html">Verify Certificate</a></li>
+        <li><a href="typing.html">Typing Lab</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="apply.html" class="btn btn-green btn-sm"><i class="fa-solid fa-file-signature"></i> Apply Now</a>
+      </div>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-bento">
+      <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+      <a href="index.html#courses"><i class="fa-solid fa-book-open"></i> Courses</a>
+      <a href="verify.html"><i class="fa-solid fa-shield-halved"></i> Verify Cert</a>
+      <a href="typing.html"><i class="fa-solid fa-keyboard"></i> Typing Lab</a>
+    </div>
+    <div class="mobile-menu-actions">
+      <a href="index.html#contact" class="btn btn-green btn-sm">Contact</a>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <div class="container">
+      <div style="text-align:center; max-width:680px; margin:0 auto 30px;">
+        <div class="status-pill" style="margin-bottom:12px;">
+          <span class="status-dot"></span> Admissions Open &bull; Session 2026 &bull; Zafarwal Campus
+        </div>
+        <h1 style="margin:0 0 8px; font-size:clamp(1.85rem, 3.4vw, 2.55rem); color:var(--brand-navy-dark);">
+          Online Admission Portal
+        </h1>
+        <p style="margin:0; color:var(--text-secondary);">
+          Complete your registration form below and send it directly to SkillCore Institute Zafarwal via WhatsApp or print a copy for campus submission.
+        </p>
+      </div>
+
+      <div class="detail-layout">
+        <!-- Main Form -->
+        <form id="admissionForm" class="surface-card">
+          <div class="accent-strip"></div>
+          <div class="surface-card-pad">
+            <h2 style="margin:0 0 16px; font-size:1.18rem; color:var(--brand-navy-dark);">
+              <i class="fa-solid fa-user" style="color:var(--brand-green); margin-right:6px;"></i> 1. Personal Information
+            </h2>
+
+            <div class="photo-uploader">
+              <div class="photo-preview" id="photoPreview"><i class="fa-solid fa-camera"></i></div>
+              <div>
+                <div style="font-weight:800; font-size:0.9rem; color:var(--brand-navy-dark);">Passport Size Photograph (Optional)</div>
+                <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:8px;">Previewed locally on your device for printable form copy.</div>
+                <input type="file" id="photoInput" accept="image/*" style="font-size:0.8rem;" />
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="fullName">Full Name *</label>
+                <input class="form-control" id="fullName" required placeholder="Enter student full name" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="fatherName">Father Name *</label>
+                <input class="form-control" id="fatherName" required placeholder="Enter father's name" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="phone">Phone / WhatsApp *</label>
+                <input class="form-control" id="phone" required placeholder="03XX-XXXXXXX" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="dob">Date of Birth</label>
+                <input class="form-control" id="dob" type="date" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cnic">CNIC / B-Form Number</label>
+                <input class="form-control" id="cnic" placeholder="34502-XXXXXXX-X" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="qualification">Qualification</label>
+                <select class="form-control" id="qualification">
+                  <option value="">Select qualification</option>
+                  <option>Middle</option>
+                  <option>Matric</option>
+                  <option>Intermediate (FA / FSc / ICS)</option>
+                  <option>Bachelor / BS</option>
+                  <option>Master / Above</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">Email Address</label>
+                <input class="form-control" id="email" type="email" placeholder="name@example.com" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="timing">Batch Timing Preference</label>
+                <select class="form-control" id="timing">
+                  <option value="Flexible / Any Shift">Flexible / Any Shift</option>
+                  <option value="Morning Shift">Morning Shift</option>
+                  <option value="01:00 PM Batch">01:00 PM Batch</option>
+                  <option value="02:00 PM Batch">02:00 PM Batch</option>
+                  <option value="03:00 PM Batch">03:00 PM Batch</option>
+                  <option value="Evening Shift">Evening Shift</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="address">Full Address &amp; City *</label>
+                <input class="form-control" id="address" required placeholder="House/Street, Village or Mohalla, Zafarwal / Narowal" />
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="hearAbout">How did you hear about us?</label>
+                <select class="form-control" id="hearAbout">
+                  <option value="Social Media (@skillcore.institute)">Social Media (@skillcore.institute)</option>
+                  <option value="Friend / Family Referral">Friend / Family Referral</option>
+                  <option value="Usman Computer Academy">Usman Computer Academy</option>
+                  <option value="Campus Banner / Poster">Campus Banner / Poster</option>
+                  <option value="Google Search / Maps">Google Search / Maps</option>
+                </select>
+              </div>
+            </div>
+
+            <hr style="border:none; border-top:1px solid var(--border-light); margin:28px 0;" />
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+              <h2 style="margin:0; font-size:1.18rem; color:var(--brand-navy-dark);">
+                <i class="fa-solid fa-layer-group" style="color:var(--brand-green); margin-right:6px;"></i> 2. Select Courses (Up to 3)
+              </h2>
+              <span class="nav-badge" id="selectedBadge" style="background:var(--brand-navy); padding:4px 10px; font-size:0.75rem;">0 / 3 Selected</span>
+            </div>
+
+            <div class="course-pick-grid" id="coursePickGrid"></div>
+          </div>
+        </form>
+
+        <!-- Sticky Live Fee Summary -->
+        <aside class="sticky-fee-card">
+          <div class="surface-card">
+            <div class="accent-strip-green"></div>
+            <div class="surface-card-pad">
+              <div style="font-size:0.74rem; font-weight:800; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); margin-bottom:6px;">
+                Live Fee Summary
+              </div>
+              <div class="fee-big" id="totalFee">Rs. 0</div>
+              <div style="font-size:0.8rem; color:var(--text-muted); margin:4px 0 16px;">Zafarwal Head Campus &bull; Standard Fees</div>
+
+              <div id="selectedList" style="display:flex; flex-direction:column; gap:8px; margin-bottom:18px; min-height:46px;">
+                <div style="font-size:0.84rem; color:var(--text-muted); padding:10px; background:var(--bg-canvas); border-radius:10px; border:1px dashed var(--border-medium); text-align:center;">
+                  No course selected yet
+                </div>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <button type="button" id="submitWaBtn" class="btn btn-whatsapp-solid" style="width:100%;">
+                  <i class="fa-brands fa-whatsapp"></i> Submit via WhatsApp
+                </button>
+                <button type="button" id="printFormBtn" class="btn btn-outline" style="width:100%;">
+                  <i class="fa-solid fa-print"></i> Print Form Copy
+                </button>
+              </div>
+
+              <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border-light); font-size:0.78rem; color:var(--text-secondary);">
+                <i class="fa-solid fa-location-dot" style="color:var(--brand-green);"></i>
+                Near VTI, Darman Chowk, Shakargarh Road, Zafarwal<br />
+                <i class="fa-solid fa-phone" style="color:var(--brand-green); margin-top:4px;"></i>
+                +92 313 1484718 &bull; +92 300 6114299
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/courses-data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const preselected = params.get('program');
+    const selectedIds = new Set();
+    if (preselected && SKILLCORE_COURSES.some(c => c.id === preselected)) {
+      selectedIds.add(preselected);
+    }
+
+    const pickGrid = document.getElementById('coursePickGrid');
+    const totalFeeEl = document.getElementById('totalFee');
+    const selectedListEl = document.getElementById('selectedList');
+    const selectedBadge = document.getElementById('selectedBadge');
+
+    function renderCoursePicker() {
+      pickGrid.innerHTML = SKILLCORE_COURSES.map(c => {
+        const checked = selectedIds.has(c.id);
+        return `
+          <label class="course-pick-item ${checked ? 'selected' : ''}">
+            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+              <input type="checkbox" value="${c.id}" ${checked ? 'checked' : ''} />
+              <div style="min-width:0;">
+                <div style="font-size:0.84rem; font-weight:700; color:var(--brand-navy-dark); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${c.title}</div>
+                <div style="font-size:0.72rem; color:var(--text-muted);">${c.duration}</div>
+              </div>
+            </div>
+            <span style="font-family:var(--font-mono); font-size:0.78rem; font-weight:800; color:var(--brand-navy); white-space:nowrap;">${c.feeLabel}</span>
+          </label>
+        `;
+      }).join('');
+
+      pickGrid.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) {
+            if (selectedIds.size >= 3) {
+              cb.checked = false;
+              showToast('You can select up to 3 courses per application.');
+              return;
+            }
+            selectedIds.add(cb.value);
+          } else {
+            selectedIds.delete(cb.value);
+          }
+          renderCoursePicker();
+          updateSummary();
+        });
+      });
+    }
+
+    function updateSummary() {
+      const chosen = SKILLCORE_COURSES.filter(c => selectedIds.has(c.id));
+      const sum = chosen.reduce((acc, c) => acc + c.fee, 0);
+      totalFeeEl.textContent = formatPKR(sum);
+      selectedBadge.textContent = `${chosen.length} / 3 Selected`;
+
+      if (!chosen.length) {
+        selectedListEl.innerHTML = `
+          <div style="font-size:0.84rem; color:var(--text-muted); padding:10px; background:var(--bg-canvas); border-radius:10px; border:1px dashed var(--border-medium); text-align:center;">
+            No course selected yet
+          </div>`;
+        return;
+      }
+
+      selectedListEl.innerHTML = chosen.map(c => `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 12px; background:var(--brand-green-soft); border:1px solid var(--brand-green-border); border-radius:10px; font-size:0.82rem;">
+          <span style="font-weight:700; color:var(--brand-navy-dark);">${c.title}</span>
+          <span style="font-family:var(--font-mono); font-weight:800; color:var(--brand-green-dark); white-space:nowrap;">${c.feeLabel}</span>
+        </div>
+      `).join('');
+    }
+
+    // Photo preview
+    document.getElementById('photoInput').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        document.getElementById('photoPreview').innerHTML = `<img src="${ev.target.result}" alt="Student photo preview" />`;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Submit via WhatsApp
+    document.getElementById('submitWaBtn').addEventListener('click', () => {
+      const form = document.getElementById('admissionForm');
+      if (!form.reportValidity()) return;
+      const chosen = SKILLCORE_COURSES.filter(c => selectedIds.has(c.id));
+      if (!chosen.length) {
+        showToast('Please select at least 1 course before submitting.');
+        return;
+      }
+
+      const fullName = document.getElementById('fullName').value.trim();
+      const fatherName = document.getElementById('fatherName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const cnic = document.getElementById('cnic').value.trim() || 'N/A';
+      const qual = document.getElementById('qualification').value || 'N/A';
+      const timing = document.getElementById('timing').value;
+      const address = document.getElementById('address').value.trim();
+      const total = formatPKR(chosen.reduce((a, c) => a + c.fee, 0));
+      const coursesText = chosen.map(c => `- ${c.title} (${c.duration}, ${c.feeLabel})`).join('\n');
+
+      const msg = `*New Admission Application — SkillCore Institute*\n` +
+        `Name: ${fullName}\n` +
+        `Father Name: ${fatherName}\n` +
+        `Phone: ${phone}\n` +
+        `CNIC/B-Form: ${cnic}\n` +
+        `Qualification: ${qual}\n` +
+        `Batch Shift: ${timing}\n` +
+        `Address: ${address}\n\n` +
+        `*Selected Courses:*\n${coursesText}\n\n` +
+        `Estimated Fee: ${total}`;
+
+      window.open(`https://wa.me/${SKILLCORE_META.phonePrimaryIntl}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      showToast('Opening WhatsApp with your completed admission form!');
+    });
+
+    document.getElementById('printFormBtn').addEventListener('click', () => window.print());
+
+    renderCoursePicker();
+    updateSummary();
+  </script>
+</body>
+</html>

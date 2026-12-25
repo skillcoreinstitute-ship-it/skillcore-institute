@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Touch Typing Studio — SkillCore Institute</title>
+  <link rel="canonical" href="https://skillcoreinstitute.online/typing.html" />
+  <meta property="og:site_name" content="SkillCore Institute" />
+  <meta property="og:url" content="https://skillcoreinstitute.online/typing.html" />
+  <link rel="icon" type="image/png" href="assets/logo-navy.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="hero-pattern">
+
+  <!-- Distraction-Free Typing Studio Header -->
+  <header class="site-header" id="mainHeader">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-link"><img src="assets/logo-light.png" alt="SkillCore Institute" /></a>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <select id="lessonSelect" class="form-control" style="width:auto; padding:8px 12px; font-size:0.84rem; font-weight:700;"></select>
+        <button type="button" id="soundToggle" class="btn btn-outline btn-sm">
+          <i class="fa-solid fa-volume-high"></i> Sound: ON
+        </button>
+        <button type="button" id="restartBtn" class="btn btn-primary btn-sm">
+          <i class="fa-solid fa-rotate-right"></i> Restart
+        </button>
+        <a href="index.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-house"></i> Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <div class="container" style="max-width:980px;">
+      <div style="text-align:center; margin-bottom:22px;">
+        <span class="section-pill"><i class="fa-solid fa-keyboard"></i> SkillCore Touch Typing Studio</span>
+        <h1 style="margin:0 0 6px; font-size:clamp(1.6rem, 3vw, 2.2rem); color:var(--brand-navy-dark);">
+          Interactive Typing Speed &amp; Accuracy Trainer
+        </h1>
+        <p style="margin:0; font-size:0.92rem; color:var(--text-secondary);">
+          Keep your fingers on the home row (ASDF — JKL;) and do not look down at the keyboard.
+        </p>
+      </div>
+
+      <div class="typing-stats-bar">
+        <div class="typing-stat"><strong id="statProgress">0%</strong><span>Progress</span></div>
+        <div class="typing-stat"><strong id="statWpm">0</strong><span>WPM Speed</span></div>
+        <div class="typing-stat"><strong id="statAcc">100%</strong><span>Accuracy</span></div>
+        <div class="typing-stat"><strong id="statErr">0</strong><span>Errors</span></div>
+      </div>
+
+      <div class="typing-display" id="typingDisplay" tabindex="0" aria-label="Typing Drill Area"></div>
+
+      <input type="text" id="hiddenInput" class="form-control" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Click here or start typing the text above..." style="margin-bottom:20px; font-family:var(--font-mono);" />
+
+      <!-- Color-Coded Finger Mapping Virtual Keyboard -->
+      <div class="vkb" id="virtualKeyboard"></div>
+      <div class="finger-legend">
+        <span class="finger-dot"><i style="background:#f9a8d4;"></i> Pinky</span>
+        <span class="finger-dot"><i style="background:#fcd34d;"></i> Ring</span>
+        <span class="finger-dot"><i style="background:#86efac;"></i> Middle</span>
+        <span class="finger-dot"><i style="background:#7dd3fc;"></i> L. Index</span>
+        <span class="finger-dot"><i style="background:#c4b5fd;"></i> R. Index</span>
+        <span class="finger-dot"><i style="background:#cbd5e1;"></i> Thumb (Space)</span>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/courses-data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    const LESSONS = [
+      { title: 'Lesson 1: Home Row Foundations', text: 'asdf jkl; asdf jkl; fads lads flask asks fall dad lad sad ask all' },
+      { title: 'Lesson 2: Top Row Reach', text: 'the quick red tree quiet power write your true type route poetry' },
+      { title: 'Lesson 3: Bottom Row Control', text: 'zoom back calm voice next move zero box match common brave active' },
+      { title: 'Lesson 4: Office & Career Words', text: 'SkillCore Institute Zafarwal teaches Microsoft Word Excel PowerPoint and Urdu InPage for real office jobs.' },
+      { title: 'Lesson 5: Speed Typing Test', text: 'Consistent daily practice builds strong muscle memory, higher typing speed, greater accuracy, and lasting confidence in computer-based exams and freelance work.' }
+    ];
+
+    const ROWS = [
+      [['Q','f-pinky'],['W','f-ring'],['E','f-middle'],['R','f-lindex'],['T','f-lindex'],['Y','f-rindex'],['U','f-rindex'],['I','f-middle'],['O','f-ring'],['P','f-pinky']],
+      [['A','f-pinky'],['S','f-ring'],['D','f-middle'],['F','f-lindex'],['G','f-lindex'],['H','f-rindex'],['J','f-rindex'],['K','f-middle'],['L','f-ring'],[';','f-pinky']],
+      [['Z','f-pinky'],['X','f-ring'],['C','f-middle'],['V','f-lindex'],['B','f-lindex'],['N','f-rindex'],['M','f-rindex'],[',','f-middle'],['.','f-ring'],['/','f-pinky']],
+      [['SPACE','f-thumb']]
+    ];
+
+    const lessonSelect = document.getElementById('lessonSelect');
+    const display = document.getElementById('typingDisplay');
+    const input = document.getElementById('hiddenInput');
+    const vkb = document.getElementById('virtualKeyboard');
+    const soundBtn = document.getElementById('soundToggle');
+
+    let lessonIdx = 0;
+    let soundOn = true;
+    let startTime = null;
+    let audioCtx = null;
+
+    function playClick(ok) {
+      if (!soundOn) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = ok ? 'triangle' : 'sawtooth';
+        osc.frequency.value = ok ? 520 : 180;
+        gain.gain.value = 0.04;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.045);
+      } catch (_) {}
+    }
+
+    function buildKeyboard() {
+      vkb.innerHTML = ROWS.map(row => `
+        <div class="vkb-row">
+          ${row.map(([label, cls]) => `<div class="vkb-key ${cls}" data-key="${label}">${label}</div>`).join('')}
+        </div>
+      `).join('');
+    }
+
+    function highlightNextKey(ch) {
+      vkb.querySelectorAll('.vkb-key').forEach(k => k.classList.remove('active'));
+      if (!ch) return;
+      const target = ch === ' ' ? 'SPACE' : ch.toUpperCase();
+      const el = vkb.querySelector(`.vkb-key[data-key="${CSS.escape(target)}"]`);
+      if (el) el.classList.add('active');
+    }
+
+    function renderDrill() {
+      const target = LESSONS[lessonIdx].text;
+      const val = input.value;
+      let html = '';
+      let errors = 0;
+      let correct = 0;
+      let wordBuf = '';
+
+      function flushWord() {
+        if (wordBuf) {
+          html += `<span style="display:inline-block; white-space:nowrap;">${wordBuf}</span>`;
+          wordBuf = '';
+        }
+      }
+
+      for (let i = 0; i < target.length; i++) {
+        const tc = target[i];
+        let charHtml = '';
+        const safe = tc === ' ' ? ' ' : tc;
+        if (i < val.length) {
+          if (val[i] === tc) {
+            charHtml = `<span class="ch-correct">${tc === ' ' ? '&nbsp;' : safe}</span>`;
+            correct++;
+          } else {
+            charHtml = `<span class="ch-wrong">${tc === ' ' ? '&nbsp;' : safe}</span>`;
+            errors++;
+          }
+        } else if (i === val.length) {
+          charHtml = `<span class="ch-current">${tc === ' ' ? '&nbsp;' : safe}</span>`;
+        } else {
+          charHtml = tc === ' ' ? ' ' : safe;
+        }
+
+        if (tc === ' ') {
+          flushWord();
+          html += charHtml;
+        } else {
+          wordBuf += charHtml;
+        }
+      }
+      flushWord();
+
+      display.innerHTML = html;
+
+      const progress = Math.min(100, Math.round((val.length / target.length) * 100));
+      const acc = val.length ? Math.round((correct / val.length) * 100) : 100;
+      const elapsedMin = startTime ? Math.max((Date.now() - startTime) / 60000, 1 / 60) : 0;
+      const wpm = elapsedMin ? Math.round((correct / 5) / elapsedMin) : 0;
+
+      document.getElementById('statProgress').textContent = progress + '%';
+      document.getElementById('statWpm').textContent = wpm;
+      document.getElementById('statAcc').textContent = acc + '%';
+      document.getElementById('statErr').textContent = errors;
+
+      highlightNextKey(target[val.length]);
+
+      if (val.length >= target.length) {
+        showToast(`Lesson complete! Speed: ${wpm} WPM • Accuracy: ${acc}%`);
+      }
+    }
+
+    function resetLesson() {
+      input.value = '';
+      startTime = null;
+      renderDrill();
+      input.focus();
+    }
+
+    LESSONS.forEach((l, i) => {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = l.title;
+      lessonSelect.appendChild(opt);
+    });
+
+    lessonSelect.addEventListener('change', () => {
+      lessonIdx = Number(lessonSelect.value);
+      resetLesson();
+    });
+
+    document.getElementById('restartBtn').addEventListener('click', resetLesson);
+    display.addEventListener('click', () => input.focus());
+
+    soundBtn.addEventListener('click', () => {
+      soundOn = !soundOn;
+      soundBtn.innerHTML = soundOn
+        ? '<i class="fa-solid fa-volume-high"></i> Sound: ON'
+        : '<i class="fa-solid fa-volume-xmark"></i> Sound: OFF';
+    });
+
+    input.addEventListener('input', () => {
+      const target = LESSONS[lessonIdx].text;
+      if (!startTime && input.value.length > 0) startTime = Date.now();
+      const idx = input.value.length - 1;
+      if (idx >= 0 && idx < target.length) {
+        playClick(input.value[idx] === target[idx]);
+      }
+      renderDrill();
+    });
+
+    buildKeyboard();
+    renderDrill();
+  </script>
+</body>
+</html>
